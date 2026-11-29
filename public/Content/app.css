@@ -16,7 +16,12 @@ body {
 }
 
 
-/* Home page introduction */
+.fitlog-nav a {
+    margin-right: 5px;
+}
+
+
+/* Home page */
 
 .hero {
     background-color: #e1eee5;
@@ -45,18 +50,146 @@ body {
 }
 
 
-/* Footer */
+/* Workout page heading */
+
+.workout-heading {
+    margin-top: 35px;
+    margin-bottom: 25px;
+}
+
+
+.workout-heading h1 {
+    font-weight: bold;
+}
+
+
+.small-heading {
+    font-size: 12px;
+    font-weight: bold;
+    color: #527561;
+}
+
+
+/* Workout counters */
+
+.summary-card {
+    background-color: white;
+    border: 1px solid #dce5df;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+
+.summary-card p {
+    color: #65776c;
+    margin-bottom: 10px;
+}
+
+
+.summary-card h2 {
+    color: #173d2c;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+
+/* Workout directory */
+
+.directory {
+    background-color: white;
+    padding: 25px;
+    margin-top: 10px;
+    margin-bottom: 30px;
+    border: 1px solid #dce5df;
+    border-radius: 10px;
+}
+
+
+.directory h2 {
+    font-weight: bold;
+}
+
+
+.directory p {
+    color: #65776c;
+}
+
+
+/* Workout table */
+
+table {
+    width: 100%;
+}
+
+
+thead th {
+    background-color: #edf3ef;
+    color: #173d2c;
+    padding: 15px;
+}
+
+
+tbody td {
+    padding: 15px;
+}
+
+
+.empty-message {
+    text-align: center;
+    padding: 20px;
+}
+
+
+/* Footer layout */
 
 .fitlog-footer {
     background-color: #173d2c;
     color: white;
-    text-align: center;
-    padding: 20px;
+    padding: 35px 20px 15px;
     margin-top: 50px;
 }
 
 
-/* Smaller screen layout */
+/* Footer headings */
+
+.fitlog-footer h4,
+.fitlog-footer h5 {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+
+/* Footer text */
+
+.fitlog-footer p {
+    font-size: 14px;
+    color: #d1ddd5;
+}
+
+
+/* Footer links */
+
+.fitlog-footer a {
+    color: white;
+    text-decoration: none;
+}
+
+
+.fitlog-footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* Copyright */
+
+.copyright {
+    text-align: center;
+    margin-top: 20px;
+}
+
+
+/* Smaller screens */
 
 @media only screen and (max-width: 800px) {
 
@@ -66,6 +199,14 @@ body {
 
     .hero h1 {
         font-size: 30px;
+    }
+
+    .directory {
+        padding: 15px;
+    }
+
+    .summary-card {
+        padding: 20px;
     }
 
 }

@@ -1,0 +1,136 @@
+<%- include ../partials/header.ejs %>
+<%- include ../partials/main_nav.ejs %>
+
+<main class="container">
+
+    <!-- Page introduction -->
+
+    <section class="workout-heading">
+
+        <p class="small-heading">
+            YOUR TRAINING HISTORY
+        </p>
+
+        <h1>Workout Directory</h1>
+
+        <p>
+            View your training sessions and workout history.
+        </p>
+
+    </section>
+
+    <!-- Workout totals -->
+
+    <section class="row">
+
+        <div class="col-md-6">
+
+            <div class="summary-card">
+
+                <p>Total Workouts</p>
+
+                <h2><%= totalWorkouts %></h2>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="summary-card">
+
+                <p>Total Training Minutes</p>
+
+                <h2><%= totalMinutes %></h2>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Workout directory -->
+
+    <section class="directory">
+
+        <h2>Workout History</h2>
+
+        <p>
+            All recorded workouts are displayed below.
+        </p>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Workout Name</th>
+
+                        <th>Type</th>
+
+                        <th>Date</th>
+
+                        <th>Duration</th>
+
+                        <th>Notes</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <% for (let i = 0;
+                        i < Workoutlist.length;
+                        i++) { %>
+
+                        <tr>
+
+                            <td>
+                                <%= Workoutlist[i].name %>
+                            </td>
+
+                            <td>
+                                <%= Workoutlist[i].type %>
+                            </td>
+
+                            <td>
+                                <%= Workoutlist[i].date %>
+                            </td>
+
+                            <td>
+                                <%= Workoutlist[i].duration %> min
+                            </td>
+
+                            <td>
+                                <%= Workoutlist[i].notes %>
+                            </td>
+
+                        </tr>
+
+                    <% } %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Displays a message when the collection is empty -->
+
+        <% if (Workoutlist.length == 0) { %>
+
+            <p class="empty-message">
+                No workouts have been recorded yet.
+            </p>
+
+        <% } %>
+
+    </section>
+
+</main>
+
+<%- include ../partials/footer.ejs %>
