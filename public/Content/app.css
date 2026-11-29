@@ -1,0 +1,71 @@
+/* Main page */
+
+body {
+    background-color: #f4f7f5;
+    color: #20372b;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+
+/* Navigation */
+
+.fitlog-nav {
+    background-color: #173d2c;
+    padding: 18px;
+}
+
+
+/* Home page introduction */
+
+.hero {
+    background-color: #e1eee5;
+    padding: 55px;
+    margin-top: 30px;
+    border-radius: 12px;
+}
+
+
+.hero h1 {
+    font-size: 42px;
+    font-weight: bold;
+}
+
+
+.hero p {
+    margin-bottom: 20px;
+}
+
+
+/* Feature cards */
+
+.card {
+    margin-bottom: 15px;
+    border-radius: 10px;
+}
+
+
+/* Footer */
+
+.fitlog-footer {
+    background-color: #173d2c;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+}
+
+
+/* Smaller screen layout */
+
+@media only screen and (max-width: 800px) {
+
+    .hero {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+}
