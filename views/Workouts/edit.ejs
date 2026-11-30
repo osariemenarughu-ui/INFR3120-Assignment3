@@ -1,0 +1,95 @@
+<%- include ../partials/header.ejs %>
+<%- include ../partials/main_nav.ejs %>
+
+<main class="container">
+
+    <section class="form-panel">
+
+        <h1>Edit Workout</h1>
+
+        <p>Update the details of your training session.</p>
+
+        <!-- Edit workout form -->
+
+        <form action="/workouts/edit/<%= workout._id %>"
+              method="POST">
+
+            <div class="mb-3">
+                <label for="name" class="form-label">
+                    Workout Name
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="name"
+                       name="name"
+                       value="<%= workout.name %>"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label for="type" class="form-label">
+                    Workout Type
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="type"
+                       name="type"
+                       value="<%= workout.type %>"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label for="date" class="form-label">
+                    Workout Date
+                </label>
+
+                <input type="date"
+                       class="form-control"
+                       id="date"
+                       name="date"
+                       value="<%= workout.date %>"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label for="duration" class="form-label">
+                    Duration (Minutes)
+                </label>
+
+                <input type="number"
+                       class="form-control"
+                       id="duration"
+                       name="duration"
+                       min="1"
+                       value="<%= workout.duration %>"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label for="notes" class="form-label">
+                    Workout Notes
+                </label>
+
+                <textarea class="form-control"
+                          id="notes"
+                          name="notes"
+                          rows="4"><%= workout.notes %></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Save Changes
+            </button>
+
+            <a href="/workouts" class="btn btn-outline-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </section>
+
+</main>
+
+<%- include ../partials/footer.ejs %>

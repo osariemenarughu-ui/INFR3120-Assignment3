@@ -13,9 +13,7 @@
 
         <h1>Workout Directory</h1>
 
-        <p>
-            View your training sessions and workout history.
-        </p>
+        <p>View and manage your training sessions.</p>
 
     </section>
 
@@ -24,7 +22,6 @@
     <section class="row">
 
         <div class="col-md-6">
-
             <div class="summary-card">
 
                 <p>Total Workouts</p>
@@ -32,11 +29,9 @@
                 <h2><%= totalWorkouts %></h2>
 
             </div>
-
         </div>
 
         <div class="col-md-6">
-
             <div class="summary-card">
 
                 <p>Total Training Minutes</p>
@@ -44,7 +39,6 @@
                 <h2><%= totalMinutes %></h2>
 
             </div>
-
         </div>
 
     </section>
@@ -53,32 +47,42 @@
 
     <section class="directory">
 
-        <h2>Workout History</h2>
+        <div class="row mb-3">
 
-        <p>
-            All recorded workouts are displayed below.
-        </p>
+            <div class="col-md-8">
+
+                <h2>Workout History</h2>
+
+                <p>Manage your recorded workouts below.</p>
+
+            </div>
+
+            <div class="col-md-4 text-md-end">
+
+                <a href="/workouts/add"
+                   class="btn btn-success">
+
+                    + Add Workout
+
+                </a>
+
+            </div>
+
+        </div>
 
         <div class="table-responsive">
 
             <table class="table table-hover">
 
                 <thead>
-
                     <tr>
-
                         <th>Workout Name</th>
-
                         <th>Type</th>
-
                         <th>Date</th>
-
                         <th>Duration</th>
-
                         <th>Notes</th>
-
+                        <th>Actions</th>
                     </tr>
-
                 </thead>
 
                 <tbody>
@@ -109,6 +113,17 @@
                                 <%= Workoutlist[i].notes %>
                             </td>
 
+                            <td>
+
+                                <a href="/workouts/edit/<%= Workoutlist[i]._id %>"
+                                   class="btn btn-outline-success btn-sm">
+
+                                    Edit
+
+                                </a>
+
+                            </td>
+
                         </tr>
 
                     <% } %>
@@ -118,8 +133,6 @@
             </table>
 
         </div>
-
-        <!-- Displays a message when the collection is empty -->
 
         <% if (Workoutlist.length == 0) { %>
 

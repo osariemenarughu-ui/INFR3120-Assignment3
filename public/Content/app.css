@@ -15,14 +15,11 @@ body {
     padding: 18px;
 }
 
-
 .fitlog-nav a {
     margin-right: 5px;
 }
 
-
 /* Home page */
-
 .hero {
     background-color: #e1eee5;
     padding: 55px;
@@ -30,38 +27,30 @@ body {
     border-radius: 12px;
 }
 
-
 .hero h1 {
     font-size: 42px;
     font-weight: bold;
 }
 
-
 .hero p {
     margin-bottom: 20px;
 }
 
-
 /* Feature cards */
-
 .card {
     margin-bottom: 15px;
     border-radius: 10px;
 }
 
-
 /* Workout page heading */
-
 .workout-heading {
     margin-top: 35px;
     margin-bottom: 25px;
 }
 
-
 .workout-heading h1 {
     font-weight: bold;
 }
-
 
 .small-heading {
     font-size: 12px;
@@ -69,9 +58,7 @@ body {
     color: #527561;
 }
 
-
 /* Workout counters */
-
 .summary-card {
     background-color: white;
     border: 1px solid #dce5df;
@@ -80,22 +67,16 @@ body {
     border-radius: 10px;
 }
 
-
 .summary-card p {
     color: #65776c;
     margin-bottom: 10px;
 }
-
-
 .summary-card h2 {
     color: #173d2c;
     font-size: 32px;
     font-weight: bold;
 }
-
-
 /* Workout directory */
-
 .directory {
     background-color: white;
     padding: 25px;
@@ -105,23 +86,18 @@ body {
     border-radius: 10px;
 }
 
-
 .directory h2 {
     font-weight: bold;
 }
-
 
 .directory p {
     color: #65776c;
 }
 
-
 /* Workout table */
-
 table {
     width: 100%;
 }
-
 
 thead th {
     background-color: #edf3ef;
@@ -129,27 +105,22 @@ thead th {
     padding: 15px;
 }
 
-
 tbody td {
     padding: 15px;
 }
-
 
 .empty-message {
     text-align: center;
     padding: 20px;
 }
 
-
 /* Footer layout */
-
 .fitlog-footer {
     background-color: #173d2c;
     color: white;
     padding: 35px 20px 15px;
     margin-top: 50px;
 }
-
 
 /* Footer headings */
 
@@ -158,55 +129,62 @@ tbody td {
     font-weight: bold;
     margin-bottom: 15px;
 }
-
-
 /* Footer text */
-
 .fitlog-footer p {
     font-size: 14px;
     color: #d1ddd5;
 }
 
-
 /* Footer links */
-
 .fitlog-footer a {
     color: white;
     text-decoration: none;
 }
-
-
 .fitlog-footer a:hover {
     text-decoration: underline;
 }
 
-
 /* Copyright */
-
 .copyright {
     text-align: center;
     margin-top: 20px;
 }
 
+/* Smaller screens */
+
+@media only screen and (max-width: 800px) {
+    .hero {
+        padding: 25px;
+    }
+    .hero h1 {
+        font-size: 30px;
+    }
+    .directory {
+        padding: 15px;
+    }
+    .summary-card {
+        padding: 20px;
+    }
+
+}
+/* Homepage buttons */
+
+.hero .btn {
+    margin-right: 5px;
+    margin-bottom: 5px;
+}
 
 /* Smaller screens */
 
 @media only screen and (max-width: 800px) {
 
-    .hero {
-        padding: 25px;
-    }
-
-    .hero h1 {
-        font-size: 30px;
-    }
-
-    .directory {
-        padding: 15px;
-    }
-
-    .summary-card {
+    .form-panel {
         padding: 20px;
+        margin-top: 25px;
+    }
+
+    .form-panel h1 {
+        font-size: 28px;
     }
 
 }

@@ -1,49 +1,113 @@
 let express = require('express');
 let router = express.Router();
-
 let Workout = require('../models/workout');
 
-// Retrieves all workouts from the database
+/* Read Operation */
 
 router.get('/', async (req, res, next) => {
-
     try {
-
         const Workoutlist = await Workout.find();
 
         let totalMinutes = 0;
 
-        // Calculates total training minutes
-
         for (let i = 0; i < Workoutlist.length; i++) {
-
-            totalMinutes =
-                totalMinutes + Workoutlist[i].duration;
-
+            totalMinutes = totalMinutes + Workoutlist[i].duration;
         }
 
-        // Displays the workout directory
-
         res.render('Workouts/list', {
-
             title: 'Workouts',
-
             Workoutlist: Workoutlist,
-
             totalWorkouts: Workoutlist.length,
-
             totalMinutes: totalMinutes
+        });
+    }
+    catch (err) {
+        next(err);
+    }
+});
 
+
+/* Create Operation */
+
+// Displays the add workout form
+router.get('/add', (req, res, next) => {
+    res.render('Workouts/add', {
+        title: 'Add Workout'
+    });
+});
+
+// Saves a new workout
+router.post('/add', async (req, res, next) => {
+    try {
+        let newWorkout = new Workout({
+            name: req.body.name,
+            type: req.body.type,
+            date: req.body.date,
+            duration: req.body.duration,
+            notes: req.body.notes
         });
 
-    }
+        await newWorkout.save();
 
+        res.redirect('/workouts');
+    }
     catch (err) {
-
         next(err);
-
     }
-
 });
+
+
+/* Update Operation */
+
+// Displays the edit workout form
+router.get('/edit/:id', async (req, res, next) => {
+    try {
+        let id = req.params.id;
+
+        let workout = await Workout.findById(id);
+
+        if (!workout) {
+            return res.status(404).send('Workout not found');
+        }
+
+        res.render('Workouts/edit', {
+            title: 'Edit Workout',
+            workout: workout
+        });
+    }
+    catch (err) {
+        next(err);
+    }
+});
+
+// Updates an existing workout
+router.post('/edit/:id', async (req, res, next) => {
+    try {
+        let id = req.params.id;
+
+        let workout = await Workout.findById(id);
+
+        if (!workout) {
+            return res.status(404).send('Workout not found');
+        }
+
+        workout.name = req.body.name;
+        workout.type = req.body.type;
+        workout.date = req.body.date;
+        workout.duration = req.body.duration;
+        workout.notes = req.body.notes;
+
+        await workout.save();
+
+        res.redirect('/workouts');
+    }
+    catch (err) {
+        next(err);
+    }
+});
+
+
+/* Delete Operation */
+
 
 module.exports = router;
