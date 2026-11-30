@@ -61,9 +61,7 @@
 
                 <a href="/workouts/add"
                    class="btn btn-success">
-
                     + Add Workout
-
                 </a>
 
             </div>
@@ -113,7 +111,9 @@
                                 <%= Workoutlist[i].notes %>
                             </td>
 
-                            <td>
+                            <td class="workout-actions">
+
+                                <!-- Edit workout -->
 
                                 <a href="/workouts/edit/<%= Workoutlist[i]._id %>"
                                    class="btn btn-outline-success btn-sm">
@@ -121,6 +121,23 @@
                                     Edit
 
                                 </a>
+
+                                <!-- Delete workout -->
+
+                                <form
+                                    action="/workouts/delete/<%= Workoutlist[i]._id %>"
+                                    method="POST"
+                                    class="delete-form"
+                                    onsubmit="return confirm('Are you sure you want to delete this workout?');">
+
+                                    <button type="submit"
+                                            class="btn btn-outline-danger btn-sm">
+
+                                        Delete
+
+                                    </button>
+
+                                </form>
 
                             </td>
 
@@ -134,10 +151,14 @@
 
         </div>
 
+        <!-- Empty workout list -->
+
         <% if (Workoutlist.length == 0) { %>
 
             <p class="empty-message">
+
                 No workouts have been recorded yet.
+
             </p>
 
         <% } %>

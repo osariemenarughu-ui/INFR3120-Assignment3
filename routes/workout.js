@@ -2,8 +2,7 @@ let express = require('express');
 let router = express.Router();
 let Workout = require('../models/workout');
 
-/* Read Operation */
-
+// Read - displays all workouts
 router.get('/', async (req, res, next) => {
     try {
         const Workoutlist = await Workout.find();
@@ -26,17 +25,14 @@ router.get('/', async (req, res, next) => {
     }
 });
 
-
-/* Create Operation */
-
-// Displays the add workout form
+// Create - displays the add workout form
 router.get('/add', (req, res, next) => {
     res.render('Workouts/add', {
         title: 'Add Workout'
     });
 });
 
-// Saves a new workout
+// Create - saves a new workout
 router.post('/add', async (req, res, next) => {
     try {
         let newWorkout = new Workout({
@@ -56,10 +52,7 @@ router.post('/add', async (req, res, next) => {
     }
 });
 
-
-/* Update Operation */
-
-// Displays the edit workout form
+// Update - displays the edit workout form
 router.get('/edit/:id', async (req, res, next) => {
     try {
         let id = req.params.id;
@@ -80,7 +73,7 @@ router.get('/edit/:id', async (req, res, next) => {
     }
 });
 
-// Updates an existing workout
+// Update - saves changes to a workout
 router.post('/edit/:id', async (req, res, next) => {
     try {
         let id = req.params.id;
@@ -106,8 +99,24 @@ router.post('/edit/:id', async (req, res, next) => {
     }
 });
 
+// Delete - removes a selected workout
+router.post('/delete/:id', async (req, res, next) => {
+    try {
+        let id = req.params.id;
 
-/* Delete Operation */
+        let result = await Workout.deleteOne({
+            _id: id
+        });
 
+        if (result.deletedCount === 0) {
+            return res.status(404).send('Workout not found');
+        }
+
+        res.redirect('/workouts');
+    }
+    catch (err) {
+        next(err);
+    }
+});
 
 module.exports = router;

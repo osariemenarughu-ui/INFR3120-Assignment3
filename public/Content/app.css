@@ -188,3 +188,56 @@ tbody td {
     }
 
 }
+
+/* Workout action buttons */
+
+.workout-actions {
+    white-space: nowrap;
+}
+
+.delete-form {
+    display: inline-block;
+}
+
+.workout-actions .btn {
+    margin-right: 4px;
+    margin-bottom: 5px;
+}
+
+/* Workout table alignment */
+
+.directory td {
+    vertical-align: middle;
+}
+
+/* Card hover effect */
+
+.summary-card:hover {
+    border-color: #198754;
+}
+
+/* Keep footer at bottom of page */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* Smaller screens */
+
+@media only screen and (max-width: 800px) {
+
+    .workout-actions .btn {
+        margin-bottom: 8px;
+    }
+
+    .directory {
+        padding: 15px;
+    }
+
+}
