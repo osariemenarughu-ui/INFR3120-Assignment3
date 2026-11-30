@@ -1,0 +1,15 @@
+fitlog is a website that helps user track and mange thier workouts, workout info is store in mongo Db.
+
+Features 
+- add,view, edit and deleting workouts 
+- confirm before deleting a workout
+- view total workouts and training minutes 
+
+
+tech used 
+- node.js, express, mongoDB, 
+
+
+refrereces
+- CRUD Part 1 class project,mean stake, mondo db cloud deployment lectures, 
+- weeks 1-3 and chaper 8 lectures slides
